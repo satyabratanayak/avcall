@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security configuration: applied only in DEBUG builds via the debug
+  manifest overlay (android/app/src/debug/AndroidManifest.xml).
+
+  Allows plain HTTP exclusively to the local dev server LAN IP so that
+  "flutter run" with dart-define-from-file works on a physical device.
+
+  Production builds do NOT reference this file. All prod traffic goes to
+  https://assess.hipster-dev.com and is never subject to cleartext rules.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Your Mac's LAN IP when running the local dev server (npm start / node index.js) -->
+        <domain includeSubdomains="false">192.168.31.88</domain>
+    </domain-config>
+</network-security-config>

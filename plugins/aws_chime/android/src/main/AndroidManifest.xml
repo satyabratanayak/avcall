@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.hipster.aws_chime">
+
+  <application>
+    <!--
+      Foreground service that keeps the Chime audio client alive when the host
+      app is backgrounded. Declared here so the host app needs no changes —
+      Android's manifest merger folds this into the final APK manifest.
+
+      foregroundServiceType="microphone" is required on Android 14+ (API 34)
+      for any service that accesses the microphone while in the background.
+    -->
+    <service
+      android:name=".MeetingForegroundService"
+      android:foregroundServiceType="microphone"
+      android:exported="false" />
+  </application>
+
+</manifest>
